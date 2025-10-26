@@ -1,0 +1,12 @@
+function [root, num_iterations] = secant(f, p0, p1, tol)
+    p_prevprev = p0;
+    p_prev = p1;
+
+    root = Inf;
+    num_iterations = 0;
+
+    while 1
+        f_p_prevprev = f(p_prevprev);
+        f_p_prev = f(p_prev);
+
+        root = p_prev - (f_p_prev * (p_prev - p_prevprev)) / (f_p_prev - f_p_prevprev);
