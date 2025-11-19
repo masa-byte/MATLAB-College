@@ -4,31 +4,27 @@ y = [1.7919 0.9783 0.6839 0.5194 0.4063 0.3318 0.2938];
 coeffs = newton_polynomial(x, y);
 disp(coeffs)
 
-function result = f(coeffs, x, xx)
+function result = f(coeffs, x, x_test)
     result = 0;
 
-    for index=1:length(coeffs)
-        sub_result = 1;
-    
-        for count=1:(index-1)
-            sub_result = sub_result .* (xx - x(count));
-        end
-    
-        result = result + sub_result .* coeffs(index);
-    
+    for index=length(coeffs):-1:2
+        result = result + coeffs(index);
+        result = result .* (x_test - x(index - 1));
     end
+
+    result = result + coeffs(1);
 end
 
 test_values = [10 30 60];
 true_values = [1.3081 0.8005 0.4736];
 
 for k=1:length(test_values)
-    xx = test_values(k);
+    x_test = test_values(k);
     
-    result = f(coeffs, x, xx);
+    result = f(coeffs, x, x_test);
     
     error = abs(true_values(k) - result);
-    disp("Temp:" + xx + " Result: " + result + " Error: " + error)
+    disp("Temp:" + x_test + " Result: " + result + " Error: " + error)
 end
 
 range = linspace(0, 100, 1000);
